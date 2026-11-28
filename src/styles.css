@@ -365,7 +365,19 @@ textarea.t-input {
   }
 }
 .t-table tr[data-href] {
+  position: relative;
   cursor: pointer;
+}
+/* 行のどこを押しても開く（先頭のリンクを行いっぱいに広げる） */
+.t-table tr[data-href] .t-row-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.t-table tr[data-href] button,
+.t-table tr[data-href] .t-button {
+  position: relative;
+  z-index: 1;
 }
 .t-table tbody tr {
   transition: background var(--t-fast) var(--t-ease);

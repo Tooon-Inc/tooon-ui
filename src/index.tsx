@@ -241,7 +241,7 @@ export function DataTable<T>(props: {
           {props.rows.map((row) => {
             const href = props.rowHref?.(row);
             return (
-              <tr key={props.rowKey(row)}>
+              <tr key={props.rowKey(row)} data-href={href ? "" : undefined}>
                 {props.columns.map((c, i) => {
                   const content = c.render(row);
                   return (
@@ -249,7 +249,13 @@ export function DataTable<T>(props: {
                       key={c.key}
                       className={[c.align === "right" ? "t-num" : "", c.name ? "t-name" : "", c.wide ? "t-wide" : ""].join(" ").trim() || undefined}
                     >
-                      {href && i === 0 ? <Link href={href}>{content}</Link> : content}
+                      {href && i === 0 ? (
+                        <Link href={href} className="t-row-link">
+                          {content}
+                        </Link>
+                      ) : (
+                        content
+                      )}
                     </td>
                   );
                 })}
