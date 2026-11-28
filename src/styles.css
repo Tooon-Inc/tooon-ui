@@ -1,0 +1,472 @@
+/* @tooon-inc/ui — Tooon の見た目の土台。白地・Inter・落ち着いた色・短い動き。 */
+
+:root {
+  --t-bg: #ffffff;
+  --t-bg-subtle: #f7f7f8;
+  --t-bg-hover: #f2f2f4;
+  --t-line: #e6e6ea;
+  --t-line-strong: #d4d4da;
+  --t-text: #1b1b1f;
+  --t-text-2: #5c5c66;
+  --t-text-3: #8b8b95;
+  --t-accent: #2f4a8a;
+  --t-accent-text: #ffffff;
+  --t-danger: #b3261e;
+
+  --t-tone-muted-bg: #f1f1f3;
+  --t-tone-muted-fg: #5c5c66;
+  --t-tone-blue-bg: #eaf0fb;
+  --t-tone-blue-fg: #2f4a8a;
+  --t-tone-amber-bg: #fbf3e3;
+  --t-tone-amber-fg: #8a5a12;
+  --t-tone-green-bg: #e9f5ee;
+  --t-tone-green-fg: #23663f;
+  --t-tone-red-bg: #fbecea;
+  --t-tone-red-fg: #9c2a20;
+
+  --t-radius: 8px;
+  --t-radius-sm: 6px;
+  --t-row: 44px;
+  --t-bar: 44px;
+  --t-font: "Inter", "Hiragino Sans", "Noto Sans JP", system-ui, sans-serif;
+  --t-mono: "SFMono-Regular", ui-monospace, monospace;
+  --t-fast: 100ms;
+  --t-mid: 140ms;
+  --t-slow: 180ms;
+  --t-ease: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --t-bg: #151517;
+    --t-bg-subtle: #1c1c1f;
+    --t-bg-hover: #232327;
+    --t-line: #2c2c31;
+    --t-line-strong: #3a3a40;
+    --t-text: #ececf0;
+    --t-text-2: #a8a8b2;
+    --t-text-3: #7a7a84;
+    --t-accent: #8aa4e0;
+    --t-accent-text: #101014;
+    --t-tone-muted-bg: #26262b;
+    --t-tone-muted-fg: #a8a8b2;
+    --t-tone-blue-bg: #1f2840;
+    --t-tone-blue-fg: #a9bde9;
+    --t-tone-amber-bg: #3a2e17;
+    --t-tone-amber-fg: #e5c27f;
+    --t-tone-green-bg: #19301f;
+    --t-tone-green-fg: #8fd1a7;
+    --t-tone-red-bg: #3a1c19;
+    --t-tone-red-fg: #f0a59c;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--t-bg);
+  color: var(--t-text);
+  font-family: var(--t-font);
+  font-size: 14px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ── 枠（左の道具・上の1行のバー・本文） */
+.t-shell {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  min-height: 100dvh;
+}
+.t-side {
+  border-right: 1px solid var(--t-line);
+  padding: 12px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+}
+.t-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 8px;
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+.t-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 30px;
+  padding: 0 8px;
+  border-radius: var(--t-radius-sm);
+  color: var(--t-text-2);
+  transition: background var(--t-fast) var(--t-ease), color var(--t-fast) var(--t-ease);
+}
+.t-nav:hover {
+  background: var(--t-bg-hover);
+  color: var(--t-text);
+}
+.t-nav[aria-current="page"] {
+  background: var(--t-bg-hover);
+  color: var(--t-text);
+  font-weight: 500;
+}
+.t-side-foot {
+  margin-top: auto;
+  padding: 8px;
+  color: var(--t-text-3);
+  font-size: 12px;
+}
+.t-main {
+  min-width: 0;
+}
+.t-bar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  height: var(--t-bar);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 20px;
+  border-bottom: 1px solid var(--t-line);
+  background: color-mix(in srgb, var(--t-bg) 88%, transparent);
+  backdrop-filter: saturate(1.4) blur(8px);
+}
+.t-crumbs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  color: var(--t-text-2);
+}
+.t-crumbs a:hover {
+  color: var(--t-text);
+}
+.t-crumbs strong {
+  color: var(--t-text);
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.t-bar-tools {
+  margin-left: auto;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.t-body {
+  padding: 24px 20px 64px;
+  max-width: 1152px;
+}
+.t-body[data-width="full"] {
+  max-width: none;
+}
+
+@media (max-width: 760px) {
+  .t-shell {
+    grid-template-columns: 1fr;
+  }
+  .t-side {
+    position: static;
+    height: auto;
+    flex-direction: row;
+    overflow-x: auto;
+    border-right: 0;
+    border-bottom: 1px solid var(--t-line);
+    padding: 8px 16px;
+  }
+  .t-brand {
+    margin: 0 8px 0 0;
+  }
+  .t-side-foot {
+    display: none;
+  }
+  .t-bar {
+    padding: 0 16px;
+  }
+  .t-body {
+    padding: 16px 16px 48px;
+  }
+}
+
+/* ── 見出しとまとまり */
+.t-section {
+  margin-top: 28px;
+}
+.t-section:first-child {
+  margin-top: 0;
+}
+.t-section-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.t-section-head h2 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+}
+.t-section-head span {
+  color: var(--t-text-3);
+  font-size: 12px;
+}
+
+/* ── ボタン */
+.t-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: var(--t-radius-sm);
+  border: 1px solid var(--t-line-strong);
+  background: var(--t-bg);
+  color: var(--t-text);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background var(--t-fast) var(--t-ease), border-color var(--t-fast) var(--t-ease), transform var(--t-fast) var(--t-ease);
+}
+.t-button:hover {
+  background: var(--t-bg-hover);
+}
+.t-button:active {
+  transform: translateY(0.5px);
+}
+.t-button[data-variant="primary"] {
+  background: var(--t-accent);
+  border-color: var(--t-accent);
+  color: var(--t-accent-text);
+}
+.t-button[data-variant="primary"]:hover {
+  background: color-mix(in srgb, var(--t-accent) 90%, black);
+}
+.t-button[data-variant="ghost"] {
+  border-color: transparent;
+  background: transparent;
+  color: var(--t-text-2);
+}
+.t-button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* ── 入力 */
+.t-form {
+  display: grid;
+  gap: 12px;
+  max-width: 560px;
+}
+.t-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+}
+.t-field {
+  display: grid;
+  gap: 4px;
+}
+.t-field > span {
+  color: var(--t-text-2);
+  font-size: 12px;
+}
+.t-input {
+  width: 100%;
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--t-line-strong);
+  border-radius: var(--t-radius-sm);
+  background: var(--t-bg);
+  color: var(--t-text);
+  font: inherit;
+  transition: border-color var(--t-fast) var(--t-ease), box-shadow var(--t-fast) var(--t-ease);
+}
+textarea.t-input {
+  height: auto;
+  min-height: 72px;
+  padding: 8px 10px;
+  resize: vertical;
+}
+.t-input:focus {
+  outline: none;
+  border-color: var(--t-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--t-accent) 18%, transparent);
+}
+
+/* ── タグ */
+.t-badge {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 7px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  background: var(--t-tone-muted-bg);
+  color: var(--t-tone-muted-fg);
+}
+.t-badge[data-tone="blue"] { background: var(--t-tone-blue-bg); color: var(--t-tone-blue-fg); }
+.t-badge[data-tone="amber"] { background: var(--t-tone-amber-bg); color: var(--t-tone-amber-fg); }
+.t-badge[data-tone="green"] { background: var(--t-tone-green-bg); color: var(--t-tone-green-fg); }
+.t-badge[data-tone="red"] { background: var(--t-tone-red-bg); color: var(--t-tone-red-fg); }
+
+/* ── 表（44px の行。灰色の箱にしない） */
+.t-table {
+  width: 100%;
+  border-collapse: collapse;
+  border-top: 1px solid var(--t-line);
+}
+.t-table th {
+  height: 32px;
+  padding: 0 12px;
+  text-align: left;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--t-text-3);
+  border-bottom: 1px solid var(--t-line);
+  white-space: nowrap;
+}
+.t-table td {
+  height: var(--t-row);
+  padding: 0 12px;
+  border-bottom: 1px solid var(--t-line);
+  vertical-align: middle;
+}
+.t-table tr[data-href] {
+  cursor: pointer;
+}
+.t-table tbody tr {
+  transition: background var(--t-fast) var(--t-ease);
+}
+.t-table tbody tr:hover {
+  background: var(--t-bg-subtle);
+}
+.t-table .t-num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.t-table .t-name {
+  font-weight: 500;
+}
+.t-table-wrap {
+  overflow-x: auto;
+}
+
+/* ── 項目の並び（ラベル：値） */
+.t-props {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 8px 16px;
+  margin: 0;
+}
+.t-props dt {
+  color: var(--t-text-3);
+}
+.t-props dd {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* ── 金額 */
+.t-money {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.t-total {
+  font-size: 22px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── 進み具合（左から右へ） */
+.t-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  color: var(--t-text-3);
+  font-size: 12px;
+}
+.t-steps li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.t-steps li::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1.5px solid var(--t-line-strong);
+}
+.t-steps li[data-state="done"] {
+  color: var(--t-text-2);
+}
+.t-steps li[data-state="done"]::before {
+  background: var(--t-tone-green-fg);
+  border-color: var(--t-tone-green-fg);
+}
+.t-steps li[data-state="now"] {
+  color: var(--t-text);
+  font-weight: 500;
+}
+.t-steps li[data-state="now"]::before {
+  border-color: var(--t-accent);
+  background: var(--t-accent);
+}
+
+/* ── お知らせの1行 */
+.t-notice {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  padding: 10px 12px;
+  border-left: 2px solid var(--t-accent);
+  background: var(--t-bg-subtle);
+  color: var(--t-text-2);
+  margin-bottom: 16px;
+}
+.t-notice[data-tone="red"] {
+  border-color: var(--t-danger);
+}
+
+.t-muted {
+  color: var(--t-text-3);
+}
+.t-empty {
+  padding: 24px 12px;
+  color: var(--t-text-3);
+  border-bottom: 1px solid var(--t-line);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
