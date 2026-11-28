@@ -183,6 +183,7 @@ a {
 @media (max-width: 760px) {
   .t-shell {
     grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
   }
   .t-side {
     position: static;
