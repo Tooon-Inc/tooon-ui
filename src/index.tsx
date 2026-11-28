@@ -211,6 +211,8 @@ export type Column<T> = {
   align?: "left" | "right";
   render: (row: T) => ReactNode;
   name?: boolean;
+  /** スマホでは隠す */
+  wide?: boolean;
 };
 
 export function DataTable<T>(props: {
@@ -229,7 +231,7 @@ export function DataTable<T>(props: {
         <thead>
           <tr>
             {props.columns.map((c) => (
-              <th key={c.key} className={c.align === "right" ? "t-num" : undefined}>
+              <th key={c.key} className={[c.align === "right" ? "t-num" : "", c.wide ? "t-wide" : ""].join(" ").trim() || undefined}>
                 {c.label}
               </th>
             ))}
@@ -245,7 +247,7 @@ export function DataTable<T>(props: {
                   return (
                     <td
                       key={c.key}
-                      className={[c.align === "right" ? "t-num" : "", c.name ? "t-name" : ""].join(" ").trim() || undefined}
+                      className={[c.align === "right" ? "t-num" : "", c.name ? "t-name" : "", c.wide ? "t-wide" : ""].join(" ").trim() || undefined}
                     >
                       {href && i === 0 ? <Link href={href}>{content}</Link> : content}
                     </td>

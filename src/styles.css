@@ -353,6 +353,16 @@ textarea.t-input {
   padding: 0 12px;
   border-bottom: 1px solid var(--t-line);
   vertical-align: middle;
+  white-space: nowrap;
+}
+@media (max-width: 760px) {
+  .t-table .t-wide {
+    display: none;
+  }
+  .t-table td,
+  .t-table th {
+    padding: 0 8px;
+  }
 }
 .t-table tr[data-href] {
   cursor: pointer;
